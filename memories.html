@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memories</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr); /* 5 columns */
+      grid-gap: 20px;
+      width: 100%;
+      max-width: 1200px; /* keeps grid centered */
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .caption {
+      padding: 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="grid">
+    <!-- First 3 manually -->
+    <div class="card">
+      <img src="https://placekitten.com/300/200" alt="Memory">
+      <div class="caption">Frames of Her</div>
+    </div>
+
+    <div class="card">
+      <img src="https://placebear.com/300/200" alt="Memory">
+      <div class="caption">That silly selfie 😅</div>
+    </div>
+
+    <div class="card">
+      <img src="https://picsum.photos/300/200" alt="Memory">
+      <div class="caption">A random beautiful day 🌸</div>
+    </div>
+  </div>
+
+  <script>
+    const grid = document.querySelector('.grid');
+    const sample = [
+      { img: "https://placekitten.com/300/200", caption: "Frames of Her" },
+      { img: "https://placebear.com/300/200", caption: "That silly selfie 😅" },
+      { img: "https://picsum.photos/300/200", caption: "A random beautiful day 🌸" }
+    ];
+
+    // Fill grid until 25 cards
+    for (let i = 3; i < 25; i++) {
+      const data = sample[i % sample.length];
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img src="${data.img}" alt="Memory">
+        <div class="caption">${data.caption}</div>
+      `;
+      grid.appendChild(card);
+    }
+  </script>
+
+</body>
+</html>

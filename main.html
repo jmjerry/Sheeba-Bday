@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Birthday Site</title>
+    <style>
+        /* General */
+        body {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        /* Navbar */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .digital-box {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: fixed;
+            /* stays relative to the screen, even when scrolling */
+            bottom: -20px;
+            /* start just below screen */
+            width: 20px;
+            height: 20px;
+            background: red;
+            transform: rotate(45deg);
+            animation: floatUp 8s linear forwards;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: red;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(45deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-110vh) rotate(45deg);
+                /* float beyond screen */
+                opacity: 0;
+            }
+        }
+
+
+        /*Div1*/
+        .vid {
+            position: relative;
+            top: 10px;
+            left: 20px;
+            width: 1300px;
+            height: 300px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .vid video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Fill frame, crop if needed */
+            object-position: center;
+            display: block;
+        }
+
+        /* Video Player */
+        .video-player {
+            position: relative;
+            left: -250px;
+            width: 810px;
+            height: 450px;
+            margin: 2rem auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .video-player video {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .controls button {
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            padding: 0.6rem;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .controls button:hover {
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .video-player1 {
+            position: relative;
+            left: 850px;
+            top: -475px;
+            width: 470px;
+            height: 780px;
+            /* Instagram story ratio 9:16 */
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            background: black;
+        }
+
+        .video-player1 video {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .poem-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.2rem;
+            line-height: 1.5;
+        }
+
+        /* Memories Grid */
+        .memories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(15px, 1fr));
+            position: relative;
+            top: -820px;
+            width: 795px;
+            height: 315px;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .memory-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .memory-card .caption {
+            padding: 1rem;
+            font-size: 1rem;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div id="digitalClock" class="digital-box">00-00-0000</div>
+        <div class="nav-center">
+            <a href="#">Home</a>
+            <a href="memories.html">Memories</a>
+            <a href="poems.html">Poems</a>
+            <a href="events.html">Events</a>
+        </div>
+        <div id="timeBox" class="digital-box">00:00:00</div>
+    </nav>
+    <!--Birthday Wish-->
+    <div class="div1">
+        <div class="vid">
+            <video id="video1" autoplay muted loop>
+                <source src="./Footages/Pic Bd.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+            </video>
+        </div>
+    </div>
+    <!-- Video Player -->
+    <div class="div2">
+        <div class="video-player">
+            <iframe width="810" height="450"
+                src="https://www.youtube.com/embed/24tQas8vDHI?autoplay=1&mute=1&playlist=24tQas8vDHI,mBwe8wY1RUc,LcCZCC3wIRY,eIRUWGq2Mjw,BFSv7D14qi4&loop=0"
+                frameborder="0" allow="autoplay; encrypted-media" allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    <!--Insta Video Player-->
+    <div class="div3">
+        <div class="video-player1">
+            <video id="videoRight" autoplay muted loop>
+                <source src="./Footages/Kavidhai.mp4" type="video/mp4">
+            </video>
+            <div class="poem-overlay" id="poemOverlay">
+                Loading poem...
+            </div>
+        </div>
+    </div>
+    <!-- Memories Grid -->
+    <section class="memories" id="memories"></section>
+
+    
+
+    <script>
+        // Digital Clock
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const year = now.getFullYear();
+            document.getElementById('digitalClock').innerText = `${day}-${month}-${year}`;
+            document.getElementById('timeBox').innerText = `${hours}:${minutes}:${seconds}`;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Floating hearts (always appear while scrolling)
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (5 + Math.random() * 5) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 500);
+        // Memories Grid
+        const MEMORIES = [
+            {
+                img: "./Footages/Div5.png",
+                caption: "Frames of Her",
+                link: "https://photos.app.goo.gl/jtXmgNMFh5zBTmRd6"
+            },
+            {
+                img: "./Footages/Div6.png",
+                caption: "Videos of Her",
+                link: "https://photos.app.goo.gl/7ZtKG8rT3XTGuw7Z8" // optional
+            },
+            {
+                img: "https://picsum.photos/400/300?random=1",
+                caption: "Our beautiful days 🌸",
+                link: "https://photos.app.goo.gl/your-third-link" // optional
+            },
+        ];
+
+        const container = document.getElementById("memories");
+
+        MEMORIES.forEach(mem => {
+            const card = document.createElement("div");
+            card.className = "memory-card";
+
+            card.innerHTML = `
+        <a href="${mem.link}" target="_blank">
+            <img src="${mem.img}" alt="Memory"/>
+        </a>
+        <div class="caption">${mem.caption}</div>
+    `;
+
+            container.appendChild(card);
+        });
+
+
+        // Video Playlist Controls
+        const videos = [
+            "./Footages/Main.mp4",
+            "./Footages/Sep 15.mp4",
+            "./Footages/Sep 14.mp4",
+            "./Footages/Sep 16.mp4"
+        ];
+        let currentVideo = 0;
+
+        const video = document.getElementById("video");
+        const muteBtn = document.getElementById("muteBtn");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const prevBtn = document.getElementById("prevBtn");
+
+        function loadVideo(index) {
+            video.querySelector("source").src = videos[index];
+            video.load();
+            video.play();
+        }
+
+        video.onended = () => {
+            currentVideo = (currentVideo + 1) % videos.length;
+            loadVideo(currentVideo);
+        };
+
+        muteBtn.onclick = () => {
+            video.muted = !video.muted;
+            muteBtn.textContent = video.muted ? "🔊" : "🔇";
+        };
+
+        playPauseBtn.onclick = () => video.paused ? video.play() : video.pause();
+
+        nextBtn.onclick = () => {
+            currentVideo = (currentVideo + 1) % videos.length;
+            loadVideo(currentVideo);
+        };
+
+        prevBtn.onclick = () => {
+            currentVideo = (currentVideo - 1 + videos.length) % videos.length;
+            loadVideo(currentVideo);
+        };
+        //Poems
+        const poems = [
+            "You are my sunshine, my brightest day ☀️",
+            "In your smile, I find my home ❤️",
+            "Every moment with you is poetry 🌸",
+            "You’re the wish I always made upon a star ✨"
+        ];
+
+        function getPoemOfTheDay() {
+            const startDate = new Date("2025-08-16"); // set start date
+            const today = new Date();
+            const diffDays = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+            return poems[diffDays % poems.length];
+        }
+
+        document.getElementById("poemOverlay").textContent = getPoemOfTheDay();
+    </script>
+</body>
+
+</html>

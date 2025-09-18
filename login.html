@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Login Page with Background Image</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body, html { height: 100%; font-family: Arial, sans-serif; overflow: hidden; }
+  .background-image { position: fixed; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .login-container { position: relative; left: 330px; top: 70px; width: 300px; height: 300px; margin: 100px auto; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); color: white; text-align: center; overflow: hidden; }
+  .login-container img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+  .login-content { position: relative; z-index: 1; padding: 20px; background: rgba(0,0,0,0.5); border-radius: 12px; height: 100%; }
+  .login-content h2 { margin-bottom: 20px; }
+  .login-content input { width: 100%; padding: 10px; margin: 10px 0; border: none; border-radius: 6px; }
+  .login-content button, .hint-btn { width: 100%; padding: 10px; border: none; border-radius: 6px; background-color: crimson; color: white; font-size: 16px; cursor: pointer; margin-top: 5px; }
+  .popup { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.85); padding: 20px; border-radius: 8px; color: white; z-index: 1000; width: 300px; text-align: left; }
+  .popup h3 { margin-bottom: 10px; }
+  .popup-close { background: crimson; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; float: right; }
+  .loading-heart { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 60px; color: crimson; animation: heartbeat 1s infinite; text-align: center; }
+  @keyframes heartbeat { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.3); } }
+</style>
+</head>
+<body>
+<img src="./Footages/Login Bg (1).png" class="background-image" alt="Background Image" />
+
+<div class="login-container">
+  <img src="./Footages/Login.png" alt="Login Background" />
+  <div class="login-content">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button class="hint-btn" id="show-hints">Hints</button>
+    <button id="login-btn">Login</button>
+  </div>
+</div>
+
+<div id="popup" class="popup">
+  <button class="popup-close" id="close-popup">X</button>
+  <h3>Username Hints</h3>
+  <p>Hint 1: Name Related to your father</p>
+  <p>Hint 2: Your relation with your father</p>
+  <p>Hint 3: How Jerin calls you</p>
+  <h3>Password Hints</h3>
+  <p>Hint 1: The one thing you forgot</p>
+  <p>Hint 2: This happened recently </p>
+  <p>Hint 3: You should never forget that</p>
+</div>
+
+<div id="loading-heart" class="loading-heart">❤</div>
+<div id="error-heart" class="loading-heart" style="color: darkred; display:none;">💔<br><span style="font-size:20px;">Try Again</span></div>
+
+<script>
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const loginBtn = document.getElementById('login-btn');
+  const loadingHeart = document.getElementById('loading-heart');
+  const errorHeart = document.getElementById('error-heart');
+  const popup = document.getElementById('popup');
+  const showHintsBtn = document.getElementById('show-hints');
+  const closePopupBtn = document.getElementById('close-popup');
+
+  // ✅ Set your own username and password here
+  const correctUsername = "Mark Mava";     
+  const correctPassword = "130702"; 
+
+  showHintsBtn.addEventListener('click', () => {
+    popup.style.display = 'block';
+  });
+
+  closePopupBtn.addEventListener('click', () => {
+    popup.style.display = 'none';
+  });
+
+  loginBtn.addEventListener('click', () => {
+    document.querySelector('.login-container').style.display = 'none';
+    loadingHeart.style.display = 'block';
+    setTimeout(() => {
+      if (
+        usernameInput.value === correctUsername && 
+        passwordInput.value === correctPassword
+      ) {
+        window.location.href = 'main.html'; // redirect on success
+      } else {
+        loadingHeart.style.display = 'none';
+        errorHeart.style.display = 'block';
+        setTimeout(() => {
+          errorHeart.style.display = 'none';
+          document.querySelector('.login-container').style.display = 'block';
+        }, 2000);
+      }
+    }, 2000);
+  });
+</script>
+</body>
+</html>

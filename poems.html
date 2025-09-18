@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poems</title>
+  <style>
+    :root {
+      --card-border: #3c6e71;
+      --shadow: 0 6px 20px rgba(0,0,0,.12);
+      --shadow-hover: 0 14px 34px rgba(0,0,0,.18);
+    }
+
+    /* Page */
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f5f5f5;
+    }
+
+    .container {
+      max-width: 1300px;              /* centers the grid within the page */
+      margin: 32px auto;              /* centered */
+      padding: 0 16px 40px;           /* gutters */
+    }
+
+    /* Grid: Desktop 3 cols, Tablet 2 cols, Mobile 1 col */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(260px, 1fr));
+      gap: 20px;
+      align-items: stretch;           /* make cards equal height per row */
+    }
+
+    @media (max-width: 1024px) {
+      .grid { grid-template-columns: repeat(2, minmax(240px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* Card */
+    .card {
+      position: relative;
+      border: 10px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      min-height: 300px;              /* base height; scales with grid */
+      isolation: isolate;             /* contain overlays */
+    }
+
+    /* Background image element */
+    .card img.bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;              /* auto-adjust and stay centered */
+      transform: scale(1);
+      opacity: .55;                   /* base readability */
+      transition: transform .6s ease, opacity .3s ease;
+      z-index: -1;                    /* behind content */
+    }
+
+    /* Readability overlay */
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,.35);
+      transition: background .3s ease;
+      z-index: -1;
+    }
+
+    /* Content */
+    .card-content { 
+      text-align: center; 
+      transform: translateY(0);
+      opacity: 1;
+      transition: transform .35s ease, opacity .35s ease;
+    }
+
+    .card h1 {
+      font-size: 22px;
+      margin: 0 0 10px;
+      color: #222;
+    }
+
+    .card p { 
+      font-size: 14px; 
+      margin: 8px 0; 
+      color: #333; 
+    }
+
+    .example { font-style: italic; color: #444; }
+    .icon { margin-top: 12px; font-size: 28px; }
+
+    /* Hover effects */
+    .card:hover { 
+      transform: translateY(-4px); 
+      box-shadow: var(--shadow-hover); 
+    }
+    .card:hover img.bg { 
+      transform: scale(1.08);         /* background zoom */
+      opacity: .35;                   /* soft fade */
+    }
+    .card:hover::after { background: rgba(255,255,255,.25); }
+    .card:hover .card-content { 
+      transform: translateY(-6px);    /* slide up */
+      opacity: 1;                     /* ensure visible */
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="grid">
+      <!-- 30 cards: 3 columns x 10 rows, each with different image -->
+      <div class="card"><img src="./Footages/Login.png" class="bg" alt="bg1"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img2.png" class="bg" alt="bg2"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img3.png" class="bg" alt="bg3"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img4.png" class="bg" alt="bg4"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img5.png" class="bg" alt="bg5"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img6.png" class="bg" alt="bg6"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img7.png" class="bg" alt="bg7"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img8.png" class="bg" alt="bg8"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img9.png" class="bg" alt="bg9"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img10.png" class="bg" alt="bg10"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img11.png" class="bg" alt="bg11"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img12.png" class="bg" alt="bg12"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img13.png" class="bg" alt="bg13"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img14.png" class="bg" alt="bg14"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img15.png" class="bg" alt="bg15"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img16.png" class="bg" alt="bg16"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img17.png" class="bg" alt="bg17"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img18.png" class="bg" alt="bg18"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img19.png" class="bg" alt="bg19"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img20.png" class="bg" alt="bg20"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img21.png" class="bg" alt="bg21"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img22.png" class="bg" alt="bg22"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img23.png" class="bg" alt="bg23"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img24.png" class="bg" alt="bg24"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img25.png" class="bg" alt="bg25"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img26.png" class="bg" alt="bg26"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img27.png" class="bg" alt="bg27"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img28.png" class="bg" alt="bg28"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img29.png" class="bg" alt="bg29"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+      <div class="card"><img src="./Footages/img30.png" class="bg" alt="bg30"><div class="card-content"><h1>Alliteration</h1><p>Repetition of the same consonant sound at the beginning of nearby words</p><p class="example"><b>Example:</b> She sells sea shells by the sea shore.</p><div class="icon">📖✒️</div></div></div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upcoming Events Schedule</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #2a0d5c, #1c0033);
+      color: white;
+    }
+
+    .container {
+      width: 100%;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin: 0;
+      font-weight: 800;
+    }
+
+    .header h2 {
+      font-size: 48px;
+      margin: 10px 0;
+      color: #ffe500;
+      font-weight: 800;
+    }
+
+    .header h3 {
+      font-size: 22px;
+      margin: 0;
+      color: #ffcc33;
+      letter-spacing: 3px;
+      font-weight: 600;
+    }
+
+    .events {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .event {
+      background: #fff;
+      color: #222;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .event img {
+      width: 140px;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-info {
+      padding: 15px;
+      flex: 1;
+    }
+
+    .event-date {
+      font-size: 28px;
+      font-weight: 800;
+      color: #2a0d5c;
+    }
+
+    .event-day {
+      font-size: 14px;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: 600;
+    }
+
+    .event-title {
+      margin-top: 8px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 24px;
+      font-weight: 600;
+      color: #2a0d5c;
+    }
+
+    .event-desc {
+      font-size: 15px;
+      margin-top: 5px;
+      font-weight: 500;
+      line-height: 1.4em;
+    }
+
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      font-size: 16px;
+      color: #ddd;
+    }
+
+    .footer a {
+      color: #ffe500;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    /* Make grid 1 column on small screens */
+    @media (max-width: 768px) {
+      .events {
+        grid-template-columns: 1fr;
+      }
+
+      .event img {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>UPCOMING EVENTS</h1>
+      <h2>SCHEDULE</h2>
+      <h3>SEPTEMBER 2025</h3>
+    </div>
+
+    <div class="events">
+      <div class="event">
+        <img src="https://via.placeholder.com/150x150?text=Design" alt="Design Workshop">
+        <div class="event-info">
+          <div class="event-date">06 <span class="event-day">Sat</span></div>
+          <div class="event-title">Design Workshop</div>
+          <div class="event-desc">The Cycle of Information Communication. Create New Ideas. Discuss & Q&A Opportunity.</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <img src="https://via.placeholder.com/150x150?text=Soccer" alt="Soccer Training">
+        <div class="event-info">
+          <div class="event-date">14 <span class="event-day">Sun</span></div>
+          <div class="event-title">Soccer Training</div>
+          <div class="event-desc">Fundamentals of Dribbling, Techniques for Passing & Shooting. Great for beginners.</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <img src="https://via.placeholder.com/150x150?text=Math" alt="Math Class">
+        <div class="event-info">
+          <div class="event-date">22 <span class="event-day">Mon</span></div>
+          <div class="event-title">Math Class</div>
+          <div class="event-desc">Discover the fun in Pythagorean Theorem and learn problem-solving skills with peers.</div>
+        </div>
+      </div>
+
+      <div class="event">
+        <img src="https://via.placeholder.com/150x150?text=Food" alt="Food Festival">
+        <div class="event-info">
+          <div class="event-date">25 <span class="event-day">Thu</span></div>
+          <div class="event-title">Food Festival</div>
+          <div class="event-desc">An array of Food Stalls, Culinary Workshops & Entertainment for Children.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>📞 +123-456-7890 | 🌐 <a href="#">reallygreatsite.com</a></p>
+    </div>
+  </div>
+</body>
+</html>
